@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald: #2ecc71;
+      --amethyst: #9b59b6;
+      --sapphire: #2980b9;
+      --gold: #f1c40f;
+      --dark: #0a0a0a;
+    }
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    h1,h2,h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+    }
+    section {padding: 80px 10%;position:relative;}
+    .hero {
+      height:100vh;
+      background: url('https://picsum.photos/1920/1080?blur=2') center/cover no-repeat;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .overlay {
+      position:absolute;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.6);backdrop-filter: blur(6px);
+    }
+    .hero-content {
+      position:relative;z-index:2;
+    }
+    .profile-pic {
+      width:160px;height:160px;
+      border-radius:50%;
+      border:4px solid var(--gold);
+      object-fit:cover;
+      margin-bottom:20px;
+      box-shadow:0 0 20px rgba(241,196,15,0.6);
+    }
+    .hero h1 {
+      font-size:3rem;
+      animation: fadeInUp 2s ease;
+    }
+    @keyframes fadeInUp {
+      from {opacity:0;transform:translateY(40px);}
+      to {opacity:1;transform:translateY(0);}
+    }
+    /* About */
+    .about {
+      background: linear-gradient(135deg, var(--emerald), var(--amethyst));
+      position:relative;
+      color:#fff;
+      overflow:hidden;
+    }
+    .about::before {
+      content:"";
+      position:absolute;top:-50px;left:-50px;
+      width:200px;height:200px;
+      background:var(--sapphire);
+      border-radius:50%;
+      filter:blur(80px);
+      animation: float 6s infinite ease-in-out alternate;
+    }
+    @keyframes float {
+      from {transform:translateY(0);}
+      to {transform:translateY(40px);}
+    }
+    /* Projects */
+    .projects-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap:20px;
+    }
+    .project-card {
+      position:relative;
+      overflow:hidden;
+      border-radius:16px;
+      cursor:pointer;
+    }
+    .project-card img {
+      width:100%;height:100%;
+      object-fit:cover;
+      transition: transform .5s;
+    }
+    .project-card:hover img {transform: scale(1.1);}
+    .project-overlay {
+      position:absolute;top:0;left:0;
+      width:100%;height:100%;
+      background:rgba(0,0,0,0.7);
+      color:white;
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;
+      transition:.5s;
+    }
+    .project-card:hover .project-overlay {opacity:1;}
+    /* Skills */
+    .skills-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+    .skill {margin-bottom:20px;}
+    .skill-bar {
+      background:#333;
+      border-radius:10px;
+      overflow:hidden;
+      height:12px;
+    }
+    .skill-progress {
+      height:12px;
+      background:var(--gold);
+      width:0;
+      transition: width 2s ease;
+    }
+    /* Testimonials */
+    .testimonials {display:flex;overflow:hidden;gap:20px;}
+    .testimonial {
+      min-width:300px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding:20px;border-radius:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.5);
+      animation: rotate 12s linear infinite;
+    }
+    @keyframes rotate {
+      0% {transform: translateX(0);}
+      100% {transform: translateX(-100%);}
+    }
+    /* Contact */
+    .contact {
+      background:linear-gradient(135deg,var(--amethyst),var(--sapphire));
+      text-align:center;
+    }
+    .contact form {
+      max-width:500px;margin:0 auto;
+      display:flex;flex-direction:column;gap:15px;
+    }
+    .contact input, .contact textarea {
+      padding:12px;border:none;border-radius:8px;
+      background:rgba(255,255,255,0.1);
+      color:white;outline:none;
+    }
+    .contact button {
+      padding:12px;
+      background:var(--gold);
+      border:none;border-radius:30px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.3s;
+    }
+    .contact button:hover {background:#fff;color:var(--dark);}
+    footer {
+      text-align:center;
+      padding:20px;
+      background:#111;
+    }
+    footer a {
+      margin:0 10px;color:var(--gold);text-decoration:none;
+      transition:.3s;
+    }
+    footer a:hover {color:white;}
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <img src="https://picsum.photos/200" alt="Profile" class="profile-pic">
+      <h1>Hello, I'm Alex — Crafting Premium Digital Experiences</h1>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>I’m a creative developer passionate about luxury design, elegant UX, and immersive interfaces. My mission is to bring exclusivity and artistry to every digital product I touch.</p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="https://picsum.photos/400/300?1" alt="Project">
+        <div class="project-overlay">Project One</div>
+      </div>
+      <div class="project-card">
+        <img src="https://picsum.photos/400/300?2" alt="Project">
+        <div class="project-overlay">Project Two</div>
+      </div>
+      <div class="project-card">
+        <img src="https://picsum.photos/400/300?3" alt="Project">
+        <div class="project-overlay">Project Three</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill">
+        <h4>UI/UX Design</h4>
+        <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+      </div>
+      <div class="skill">
+        <h4>Frontend Development</h4>
+        <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+      </div>
+      <div class="skill">
+        <h4>Motion Graphics</h4>
+        <div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="testimonials">
+      <div class="testimonial">“Amazing work! Feels like luxury.” – Client A</div>
+      <div class="testimonial">“Exclusive, polished, and premium.” – Client B</div>
+      <div class="testimonial">“Crafted with artistry and care.” – Client C</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Your message" rows="5" required></textarea>
+      <button type="submit">Send Request</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Alex Portfolio</p>
+    <div>
+      <a href="#">LinkedIn</a> | 
+      <a href="#">Twitter</a> | 
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    // Animate skill bars on scroll
+    const skills = document.querySelectorAll('.skill-progress');
+    function animateSkills() {
+      skills.forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          bar.style.width = bar.dataset.progress + '%';
+        }
+      });
+    }
+    window.addEventListener('scroll', animateSkills);
+  </script>
+</body>
+</html>
